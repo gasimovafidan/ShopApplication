@@ -1,0 +1,112 @@
+﻿using ShopApp.Application.Interfaces;
+using ShopApp.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ShopApp.Application.Services
+{
+    public class CategoryService:ICategoryService
+    {
+        private readonly ICategoryRepository _categoryRepository;
+        private readonly IProductRepository _productRepository;
+        public CategoryService(ICategoryRepository categoryRepository, IProductRepository productRepository)
+        {
+            _categoryRepository = categoryRepository;
+            _productRepository = productRepository;
+        }
+
+        public void CreateCategory(string categoryName)
+        {
+            if (string.IsNullOrWhiteSpace(categoryName))
+            {
+                throw new ArgumentException("Category cannot be empty!");
+            }
+            categoryName = categoryName.Trim();
+            if(_categoryRepository.CategoryExistsByName(categoryName))
+            {
+                throw new ArgumentException("Category already exists!");
+            }
+            
+            Category category= new Category(_categoryRepository.GenerateCategoryId(),categoryName);
+            _categoryRepository.AddCategory(category);
+        }
+
+        public void DeleteCategoryById(int categoryId)
+        {
+            if (categoryId <= 0)
+            {
+                throw new Exception("Invalid category id (Category Id must be greater than 0!)");
+            }
+            var category = _categoryRepository.GetCategoryById(categoryId);
+            if (category == null)
+            {
+                throw new Exception($"Category with ID {categoryId} was not found.");
+            }
+            _productRepository.DeleteProductsByCategoryId(categoryId);
+
+            _categoryRepository.DeleteCategory(category);
+        }
+
+        public List<Category> GetAllCategories()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Category GetCategoryById(int categoryId)
+        {
+            if(categoryId <= 0)
+            {
+                throw new Exception("Invalid category id (Category Id must be greater than 0!)");
+            }
+            var category = _categoryRepository.GetCategoryById(categoryId);
+            if (category == null)
+            {
+                throw new Exception($"Category with ID {categoryId} was not found.");
+            }
+            return category;
+        }
+
+        public List<Category> SearchCategoriesByName(string searchTerm)
+        {
+            if (string.IsNullOrWhiteSpace(searchTerm))
+            {
+                throw new Exception("Invalid search term");
+            }
+            searchTerm = searchTerm.Trim();
+            return _categoryRepository.GetAllCategories().Where(c=>c.CategoryName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)).ToList();
+        }
+
+        public List<Category> SortCategoriesByName()
+        {
+            return _categoryRepository.GetAllCategories().OrderBy(c=>c.CategoryName).ToList();
+        }
+
+        public Category UpdateCategory(int categoryId, string newName)
+        {
+            if (categoryId <= 0)
+            {
+                throw new Exception("Invalid category id (Category Id must be greater than 0!)");
+            }
+            var category= _categoryRepository.GetCategoryById(categoryId);
+            if (category == null)
+            {
+                throw new Exception($"Category with ID {categoryId} was not found.");
+            }
+            if(string.IsNullOrWhiteSpace(newName))
+            {
+                throw new Exception("Invalid new name!");
+            }
+            newName= newName.Trim();
+            if(_categoryRepository.CategoryExistsByName(newName,categoryId))
+            {
+                throw new ArgumentException("A category with this name already exists!");
+            }
+            category.CategoryName = newName;
+            _categoryRepository.UpdateCategory(category);
+            return category;
+        }
+    }
+}

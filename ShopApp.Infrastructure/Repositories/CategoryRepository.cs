@@ -1,0 +1,63 @@
+﻿using ShopApp.Application.Interfaces;
+using ShopApp.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ShopApp.Infrastructure.Repositories
+{
+    public class CategoryRepository:ICategoryRepository
+    {
+        private readonly IAppDbContext _context;
+        public CategoryRepository(IAppDbContext context)
+        {
+            _context = context;
+        }
+
+        public void AddCategory(Category category)
+        {
+            _context.Categories.Add(category);
+        }
+
+        public void UpdateCategory(Category category)
+        {
+            int id = _context.Categories.FindIndex(c => c.Id == category.Id);
+            if(id != -1)
+            {
+                _context.Categories[id] = category;
+            }
+        }
+
+        public void DeleteCategory(Category category)
+        {
+            _context.Categories.Remove(category);
+        }
+        public Category? GetCategoryById(int categoryId)
+        {
+            return _context.Categories.FirstOrDefault(c => c.Id == categoryId);
+        }
+
+        public List<Category> GetAllCategories()
+        {
+            return _context.Categories.ToList();
+        }
+
+        public bool CategoryExistsByName(string categoryName)
+        {
+            return _context.Categories.Any(c=>string.Equals(c.CategoryName, categoryName, StringComparison.OrdinalIgnoreCase));
+        }
+
+        public bool CategoryExistsByName(string categoryName, int categoryId)
+        {
+            return _context.Categories.Any(c => c.Id!=categoryId && string.Equals(c.CategoryName, categoryName, StringComparison.OrdinalIgnoreCase));
+
+        }
+
+        public int GenerateCategoryId()
+        {
+            return _context.GenerateCategoryId();
+        }
+    }
+}
