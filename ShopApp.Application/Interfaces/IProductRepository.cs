@@ -8,5 +8,7 @@ namespace ShopApp.Application.Interfaces
 {
     public interface IProductRepository
     {
+        void DeleteProductsByCategoryId(int categoryId);
+
     }
 }

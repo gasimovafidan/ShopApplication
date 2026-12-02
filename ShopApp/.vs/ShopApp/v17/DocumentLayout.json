@@ -52,8 +52,7 @@
               "RelativeToolTip": "..\\ShopApp.Infrastructure\\Repositories\\ProductRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T14:27:14.217Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T14:27:14.217Z"
             },
             {
               "$type": "Document",
@@ -63,7 +62,7 @@
               "RelativeDocumentMoniker": "..\\ShopApp.Application\\Interfaces\\IProductRepository.cs",
               "ToolTip": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Application\\Interfaces\\IProductRepository.cs",
               "RelativeToolTip": "..\\ShopApp.Application\\Interfaces\\IProductRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T14:26:42.437Z",
               "EditorCaption": ""
@@ -78,8 +77,7 @@
               "RelativeToolTip": "..\\ShopApp.Infrastructure\\Repositories\\CategoryRepository.cs",
               "ViewState": "AgIAACcAAAAAAAAAAAAuwDUAAABBAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T13:42:13.595Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T13:42:13.595Z"
             },
             {
               "$type": "Document",
@@ -91,8 +89,7 @@
               "RelativeToolTip": "..\\ShopApp.Application\\Services\\CategoryService.cs",
               "ViewState": "AgIAAAkAAAAAAAAAAAAwwE4AAACVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T04:33:32.184Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T04:33:32.184Z"
             },
             {
               "$type": "Document",
@@ -104,8 +101,7 @@
               "RelativeToolTip": "..\\ShopApp.Application\\Interfaces\\ICategoryRepository.cs",
               "ViewState": "AgIAAAQAAAAAAAAAAADwvxUAAABHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T13:39:55.522Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T13:39:55.522Z"
             },
             {
               "$type": "Document",
@@ -117,8 +113,7 @@
               "RelativeToolTip": "..\\ShopApp.Application\\Interfaces\\ICategoryService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T04:34:26.529Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T04:34:26.529Z"
             },
             {
               "$type": "Document",
@@ -130,8 +125,7 @@
               "RelativeToolTip": "..\\ShopApp.Application\\Services\\ProductService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T05:12:55.056Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T05:12:55.056Z"
             },
             {
               "$type": "Document",
@@ -143,8 +137,7 @@
               "RelativeToolTip": "..\\ShopApp.Application\\Interfaces\\IProductService.cs",
               "ViewState": "AgIAAAEAAAAAAAAAAAAswAwAAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T04:34:34.479Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T04:34:34.479Z"
             },
             {
               "$type": "Document",
@@ -156,8 +149,7 @@
               "RelativeToolTip": "..\\ShopApp.Infrastructure\\Data\\AppDbContext.cs",
               "ViewState": "AgIAAAoAAAAAAAAAAAAAAAwAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T04:26:37.927Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T04:26:37.927Z"
             },
             {
               "$type": "Document",
@@ -169,8 +161,7 @@
               "RelativeToolTip": "..\\ShopApp.Application\\Interfaces\\IAppDbContext.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T04:22:29.94Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T04:22:29.94Z"
             }
           ]
         }
