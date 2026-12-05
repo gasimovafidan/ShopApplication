@@ -3,34 +3,34 @@
   "WorkspaceRootPath": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{338A45CE-9409-479F-9D6D-7B7E8A221F49}|..\\ShopApp.Infrastructure\\ShopApp.Infrastructure.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.infrastructure\\repositories\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{D4874EE1-5689-4813-B7D4-B55B17C4813E}|..\\ShopApp.Application\\ShopApp.Application.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.application\\interfaces\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D4874EE1-5689-4813-B7D4-B55B17C4813E}|..\\ShopApp.Application\\ShopApp.Application.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.application\\interfaces\\icategoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D4874EE1-5689-4813-B7D4-B55B17C4813E}|..\\ShopApp.Application\\ShopApp.Application.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.application\\services\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D4874EE1-5689-4813-B7D4-B55B17C4813E}|..\\ShopApp.Application\\ShopApp.Application.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.application\\interfaces\\icategoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{338A45CE-9409-479F-9D6D-7B7E8A221F49}|..\\ShopApp.Infrastructure\\ShopApp.Infrastructure.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.infrastructure\\repositories\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D4874EE1-5689-4813-B7D4-B55B17C4813E}|..\\ShopApp.Application\\ShopApp.Application.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.application\\services\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{338A45CE-9409-479F-9D6D-7B7E8A221F49}|..\\ShopApp.Infrastructure\\ShopApp.Infrastructure.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.infrastructure\\repositories\\categoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D4874EE1-5689-4813-B7D4-B55B17C4813E}|..\\ShopApp.Application\\ShopApp.Application.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.application\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{338A45CE-9409-479F-9D6D-7B7E8A221F49}|..\\ShopApp.Infrastructure\\ShopApp.Infrastructure.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.infrastructure\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D4874EE1-5689-4813-B7D4-B55B17C4813E}|..\\ShopApp.Application\\ShopApp.Application.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.application\\interfaces\\icategoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D4874EE1-5689-4813-B7D4-B55B17C4813E}|..\\ShopApp.Application\\ShopApp.Application.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.application\\interfaces\\iappdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D4874EE1-5689-4813-B7D4-B55B17C4813E}|..\\ShopApp.Application\\ShopApp.Application.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.application\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D4874EE1-5689-4813-B7D4-B55B17C4813E}|..\\ShopApp.Application\\ShopApp.Application.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.application\\interfaces\\iproductservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D4874EE1-5689-4813-B7D4-B55B17C4813E}|..\\ShopApp.Application\\ShopApp.Application.csproj|c:\\users\\asus\\desktop\\shopapplication\\shopapp.application\\interfaces\\iappdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -40,72 +40,76 @@
       "DocumentGroups": [
         {
           "DockedWidth": 299,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
               "Title": "ProductRepository.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Infrastructure\\Repositories\\ProductRepository.cs",
               "RelativeDocumentMoniker": "..\\ShopApp.Infrastructure\\Repositories\\ProductRepository.cs",
               "ToolTip": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Infrastructure\\Repositories\\ProductRepository.cs",
               "RelativeToolTip": "..\\ShopApp.Infrastructure\\Repositories\\ProductRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAlwCoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T14:27:14.217Z"
+              "WhenOpened": "2026-12-02T14:27:14.217Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "IProductRepository.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Application\\Interfaces\\IProductRepository.cs",
               "RelativeDocumentMoniker": "..\\ShopApp.Application\\Interfaces\\IProductRepository.cs",
               "ToolTip": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Application\\Interfaces\\IProductRepository.cs",
               "RelativeToolTip": "..\\ShopApp.Application\\Interfaces\\IProductRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABIAAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T14:26:42.437Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "CategoryRepository.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Infrastructure\\Repositories\\CategoryRepository.cs",
               "RelativeDocumentMoniker": "..\\ShopApp.Infrastructure\\Repositories\\CategoryRepository.cs",
               "ToolTip": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Infrastructure\\Repositories\\CategoryRepository.cs",
               "RelativeToolTip": "..\\ShopApp.Infrastructure\\Repositories\\CategoryRepository.cs",
-              "ViewState": "AgIAACcAAAAAAAAAAAAuwDUAAABBAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAIwDUAAABBAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T13:42:13.595Z"
+              "WhenOpened": "2026-12-02T13:42:13.595Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "CategoryService.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Application\\Services\\CategoryService.cs",
               "RelativeDocumentMoniker": "..\\ShopApp.Application\\Services\\CategoryService.cs",
               "ToolTip": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Application\\Services\\CategoryService.cs",
               "RelativeToolTip": "..\\ShopApp.Application\\Services\\CategoryService.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAwwE4AAACVAAAAAAAAAA==",
+              "ViewState": "AgIAAF8AAAAAAAAAAAAUwGsAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T04:33:32.184Z"
+              "WhenOpened": "2026-12-01T04:33:32.184Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "ICategoryRepository.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Application\\Interfaces\\ICategoryRepository.cs",
               "RelativeDocumentMoniker": "..\\ShopApp.Application\\Interfaces\\ICategoryRepository.cs",
               "ToolTip": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Application\\Interfaces\\ICategoryRepository.cs",
               "RelativeToolTip": "..\\ShopApp.Application\\Interfaces\\ICategoryRepository.cs",
-              "ViewState": "AgIAAAQAAAAAAAAAAADwvxUAAABHAAAAAAAAAA==",
+              "ViewState": "AgIAAAQAAAAAAAAAAADwvwwAAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T13:39:55.522Z"
+              "WhenOpened": "2026-12-02T13:39:55.522Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 3,
               "Title": "ICategoryService.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Application\\Interfaces\\ICategoryService.cs",
               "RelativeDocumentMoniker": "..\\ShopApp.Application\\Interfaces\\ICategoryService.cs",
@@ -113,11 +117,12 @@
               "RelativeToolTip": "..\\ShopApp.Application\\Interfaces\\ICategoryService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T04:34:26.529Z"
+              "WhenOpened": "2026-12-01T04:34:26.529Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 8,
               "Title": "ProductService.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Application\\Services\\ProductService.cs",
               "RelativeDocumentMoniker": "..\\ShopApp.Application\\Services\\ProductService.cs",
@@ -129,7 +134,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "IProductService.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Application\\Interfaces\\IProductService.cs",
               "RelativeDocumentMoniker": "..\\ShopApp.Application\\Interfaces\\IProductService.cs",
@@ -147,13 +152,13 @@
               "RelativeDocumentMoniker": "..\\ShopApp.Infrastructure\\Data\\AppDbContext.cs",
               "ToolTip": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Infrastructure\\Data\\AppDbContext.cs",
               "RelativeToolTip": "..\\ShopApp.Infrastructure\\Data\\AppDbContext.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAAAAwAAAAiAAAAAAAAAA==",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAuwAwAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T04:26:37.927Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 7,
               "Title": "IAppDbContext.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\ShopApplication\\ShopApp.Application\\Interfaces\\IAppDbContext.cs",
               "RelativeDocumentMoniker": "..\\ShopApp.Application\\Interfaces\\IAppDbContext.cs",
