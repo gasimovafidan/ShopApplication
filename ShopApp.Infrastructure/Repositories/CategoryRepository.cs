@@ -23,10 +23,10 @@ namespace ShopApp.Infrastructure.Repositories
 
         public void UpdateCategory(Category category)
         {
-            int id = _context.Categories.FindIndex(c => c.Id == category.Id);
-            if(id != -1)
+            int index = _context.Categories.FindIndex(c => c.Id == category.Id);
+            if(index != -1)
             {
-                _context.Categories[id] = category;
+                _context.Categories[index] = category;
             }
         }
 

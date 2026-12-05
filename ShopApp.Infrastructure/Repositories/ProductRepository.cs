@@ -18,12 +18,12 @@ namespace ShopApp.Infrastructure.Repositories
 
         public void AddProduct(Product product)
         {
-            throw new NotImplementedException();
+            _context.Products.Add(product);
         }
 
         public void DeleteProduct(Product product)
         {
-            throw new NotImplementedException();
+            _context.Products.Remove(product);
         }
 
         public void DeleteProductsByCategoryId(int categoryId)
@@ -33,22 +33,26 @@ namespace ShopApp.Infrastructure.Repositories
 
         public int GenerateProductId()
         {
-            throw new NotImplementedException();
+            return _context.GenerateProductId();
         }
 
         public List<Product> GetAllProducts()
         {
-            throw new NotImplementedException();
+            return _context.Products.ToList();
         }
 
         public Product? GetProductById(int productId)
         {
-            throw new NotImplementedException();
+            return _context.Products.FirstOrDefault(p=>p.Id == productId);
         }
 
         public void UpdateProduct(Product product)
         {
-            throw new NotImplementedException();
+            int index= _context.Products.FindIndex(p=>p.Id==product.Id);
+            if (index != -1)
+            {
+                _context.Products[index] = product;
+            }
         }
     }
 }
