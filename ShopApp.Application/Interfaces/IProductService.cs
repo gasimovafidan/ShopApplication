@@ -10,7 +10,7 @@ namespace ShopApp.Application.Interfaces
     public interface IProductService
     {
         void CreateProduct(string name, int count, decimal price, int categoryId);
-        void UpdateProduct(int productId, string name,int count, decimal price, int categoryId);
+        Product UpdateProduct(int productId, string name,int count, decimal price, int categoryId);
         void DeleteProductById(int productId);
         Product GetProductById(int productId);
         List<Product> SearchProductsByName(string searchTerm);

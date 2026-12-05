@@ -22,7 +22,7 @@ namespace ShopApp.Application.Services
         {
             if (string.IsNullOrWhiteSpace(categoryName))
             {
-                throw new ArgumentException("Category cannot be empty!");
+                throw new ArgumentException("Category name cannot be empty!");
             }
             categoryName = categoryName.Trim();
             if(_categoryRepository.CategoryExistsByName(categoryName))
@@ -52,7 +52,7 @@ namespace ShopApp.Application.Services
 
         public List<Category> GetAllCategories()
         {
-            throw new NotImplementedException();
+           return _categoryRepository.GetAllCategories();
         }
 
         public Category GetCategoryById(int categoryId)
