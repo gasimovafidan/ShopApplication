@@ -18,17 +18,57 @@ namespace ShopApp.Infrastructure.Repositories
 
         public void AddProduct(Product product)
         {
+            if (product == null)
+            {
+                throw new ArgumentNullException(nameof(product));
+            }
+
+            if (product.Category == null)
+            {
+                throw new ArgumentException("Product category cannot be null!");
+            }
+
+            if (product.Id <= 0)
+            {
+                throw new ArgumentException("Product ID must be greater than zero!");
+            }
+
+            if (_context.Products.Any(p => p.Id == product.Id))
+            {
+                throw new InvalidOperationException("Product with this ID already exists!");
+            }
+
             _context.Products.Add(product);
         }
 
         public void DeleteProduct(Product product)
         {
-            _context.Products.Remove(product);
+            if (product == null)
+            {
+                throw new ArgumentNullException(nameof(product));
+            }
+
+            var existingProduct = _context.Products
+                .FirstOrDefault(p => p.Id == product.Id);
+
+            if (existingProduct == null)
+            {
+                throw new InvalidOperationException("Product not found!");
+            }
+
+            _context.Products.Remove(existingProduct);
         }
+
 
         public void DeleteProductsByCategoryId(int categoryId)
         {
-            _context.Products.RemoveAll(p => p.Category.Id == categoryId);
+            if (categoryId <= 0)
+            {
+                throw new ArgumentException("Category ID must be greater than zero!");
+            }
+
+            _context.Products.RemoveAll(p =>
+                p.Category != null && p.Category.Id == categoryId);
         }
 
         public int GenerateProductId()
@@ -48,11 +88,29 @@ namespace ShopApp.Infrastructure.Repositories
 
         public void UpdateProduct(Product product)
         {
-            int index= _context.Products.FindIndex(p=>p.Id==product.Id);
-            if (index != -1)
+            if (product == null)
             {
-                _context.Products[index] = product;
+                throw new ArgumentNullException(nameof(product));
             }
+
+            if (product.Category == null)
+            {
+                throw new ArgumentException("Product category cannot be null!");
+            }
+
+            if (product.Id <= 0)
+            {
+                throw new ArgumentException("Product ID must be greater than zero!");
+            }
+
+            int index = _context.Products.FindIndex(p => p.Id == product.Id);
+
+            if (index == -1)
+            {
+                throw new InvalidOperationException("Product not found!");
+            }
+
+            _context.Products[index] = product;
         }
     }
 }

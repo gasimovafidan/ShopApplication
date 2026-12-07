@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ShopApp.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0cc3c03caaecab6535dfef9af36e7cf1dc24f06a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+89766834ebdd17bcdceedd8b5b7635902ce4987c")]
 [assembly: System.Reflection.AssemblyProductAttribute("ShopApp.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ShopApp.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -25,13 +25,24 @@ namespace ShopApp.Application.Services
                 throw new Exception("Product name cannot be null!");
             }
             name= name.Trim();
+
+            if (!name.Any(char.IsLetter))
+            {
+                throw new ArgumentException("Product name must contain at least one letter!");
+            }
+
+            if (name.Any(c => !char.IsLetterOrDigit(c) && c != ' '))
+            {
+                throw new ArgumentException("Product name cannot contain special characters!");
+            }
+
             if (count < 0)
             {
                 throw new Exception("Product count cannot be negative!");
             }
             if (price < 0)
             {
-                throw new Exception("Price cannot be negative!");
+                throw new ArgumentOutOfRangeException(nameof(price), "Product price cannot be negative!");
             }
             if (categoryId <= 0)
             {
@@ -66,9 +77,15 @@ namespace ShopApp.Application.Services
             {
                 throw new Exception("Category name cannot be empty!");
             }
+
             categoryName = categoryName.Trim();
-           return _productRepository.GetAllProducts().Where(p=>p.Category.CategoryName.Equals
-            (categoryName,StringComparison.OrdinalIgnoreCase)).ToList();
+
+            return _productRepository.GetAllProducts()
+                .Where(p => p.Category != null && // prevent null reference exception
+                            p.Category.CategoryName.Equals(
+                                categoryName,
+                                StringComparison.OrdinalIgnoreCase))
+                .ToList();
         }
 
         public List<Product> GetAllProducts()
@@ -122,6 +139,17 @@ namespace ShopApp.Application.Services
                 throw new Exception("Product name cannot be null!");
             }
             name = name.Trim();
+
+            if (!name.Any(char.IsLetter))
+            {
+                throw new ArgumentException("Product name must contain at least one letter!");
+            }
+
+            if (name.Any(c => !char.IsLetterOrDigit(c) && c != ' '))
+            {
+                throw new ArgumentException("Product name cannot contain special characters!");
+            }
+
             if (count < 0)
             {
                 throw new Exception("Product count cannot be negative!");
