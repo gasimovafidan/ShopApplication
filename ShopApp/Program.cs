@@ -1,2 +1,7 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
+﻿//using ShopApp.Infrastructure.Data;
+
+//var context = new AppDbContext();
+
+//var categoryRepository
+
+Console.WriteLine();
