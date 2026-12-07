@@ -20,11 +20,11 @@ namespace ShopApp.Application.Services
 
         public void CreateCategory(string categoryName)
         {
-            if (string.IsNullOrWhiteSpace(categoryName))
-            {
-                throw new ArgumentException("Category name cannot be empty!");
-            }
-            categoryName = categoryName.Trim();
+            //if (string.IsNullOrWhiteSpace(categoryName))
+            //{
+            //    throw new ArgumentException("Category cannot be empty!");
+            //}
+            categoryName=ValidateCategoryName(categoryName);
             if(_categoryRepository.CategoryExistsByName(categoryName))
             {
                 throw new ArgumentException("Category already exists!");
@@ -52,7 +52,7 @@ namespace ShopApp.Application.Services
 
         public List<Category> GetAllCategories()
         {
-           return _categoryRepository.GetAllCategories();
+            return _categoryRepository.GetAllCategories();
         }
 
         public Category GetCategoryById(int categoryId)
@@ -86,27 +86,44 @@ namespace ShopApp.Application.Services
 
         public Category UpdateCategory(int categoryId, string newName)
         {
-            if (categoryId <= 0)
-            {
-                throw new Exception("Invalid category id (Category Id must be greater than 0!)");
-            }
-            var category= _categoryRepository.GetCategoryById(categoryId);
-            if (category == null)
-            {
-                throw new Exception($"Category with ID {categoryId} was not found.");
-            }
-            if(string.IsNullOrWhiteSpace(newName))
-            {
-                throw new Exception("Invalid new name!");
-            }
-            newName= newName.Trim();
-            if(_categoryRepository.CategoryExistsByName(newName,categoryId))
-            {
+            if (categoryId <= 0) throw new ArgumentException("Category Id must be greater than 0!");
+
+            var category = _categoryRepository.GetCategoryById(categoryId);
+
+            if (category == null) throw new Exception($"Category with ID {categoryId} was not found.");
+
+            newName = ValidateCategoryName(newName);
+
+            if (string.Equals(category.CategoryName, newName, StringComparison.Ordinal))
+                return category;
+
+            if (_categoryRepository.CategoryExistsByName(newName, categoryId))
                 throw new ArgumentException("A category with this name already exists!");
-            }
+
             category.CategoryName = newName;
+
             _categoryRepository.UpdateCategory(category);
+
             return category;
+        }
+
+        private string ValidateCategoryName(string categoryName)
+        {
+            if (string.IsNullOrWhiteSpace(categoryName))
+                throw new ArgumentException("Category name cannot be empty!");
+
+            categoryName = categoryName.Trim();
+
+            if (categoryName.Length < 2 || categoryName.Length > 50)
+                throw new ArgumentException("Category name must be between 2 and 50 characters!");
+
+            if (!categoryName.Any(char.IsLetter))
+                throw new ArgumentException("Category name must contain at least one letter!");
+
+            if (categoryName.Any(c => !char.IsLetterOrDigit(c) && c != ' '))
+                throw new ArgumentException("Category name cannot contain special characters!");
+
+            return categoryName;
         }
     }
 }
