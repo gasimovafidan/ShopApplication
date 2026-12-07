@@ -1,7 +1,23 @@
-﻿//using ShopApp.Infrastructure.Data;
+﻿using ShopApp.Application.Services;
+using ShopApp.Controller;
+using ShopApp.Infrastructure.Data;
+using ShopApp.Infrastructure.Repositories;
+using ShopApp.Menus;
 
-//var context = new AppDbContext();
+var context = new AppDbContext();
 
-//var categoryRepository
+var categoryRepository= new CategoryRepository(context);
+var productRepository= new ProductRepository(context);
 
-Console.WriteLine();
+var categoryService= new CategoryService(categoryRepository, productRepository);
+var productService= new ProductService(productRepository, categoryRepository);
+
+var categoryController= new CategoryController(categoryService);
+var productController= new ProductController(productService);
+
+var categoryMenu=new CategoryMenu(categoryController);
+var productMenu= new ProductMenu(productController);
+
+var mainMenu= new MainMenu(categoryMenu, productMenu, categoryController);
+
+mainMenu.Show();
