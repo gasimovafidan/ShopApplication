@@ -42,7 +42,7 @@ namespace ShopApp.Application.Services
             }
             if (price < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(price), "Product price cannot be negative!");
+                throw new Exception( "Product price cannot be negative!");
             }
             if (categoryId <= 0)
             {

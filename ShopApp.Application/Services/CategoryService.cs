@@ -120,7 +120,10 @@ namespace ShopApp.Application.Services
             if (!categoryName.Any(char.IsLetter))
                 throw new ArgumentException("Category name must contain at least one letter!");
 
-            if (categoryName.Any(c => !char.IsLetterOrDigit(c) && c != ' '))
+            if (categoryName.Any(char.IsDigit))
+                throw new ArgumentException("Category name cannot contain numbers!");
+
+            if (categoryName.Any(c => !char.IsLetter(c) && c != ' ' && c != '&'))
                 throw new ArgumentException("Category name cannot contain special characters!");
 
             return categoryName;
