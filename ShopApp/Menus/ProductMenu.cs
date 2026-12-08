@@ -64,12 +64,12 @@ namespace ShopApp.Menus
                             SearchProductsByName();
                             break;
 
-                        case ProductMenuOptions.SortProductsByPrice:
-                            SortProductsByPrice();
-                            break;
-
                         case ProductMenuOptions.FilterProductsByCategoryName:
                             FilterProductsByCategoryName();
+                            break;
+
+                        case ProductMenuOptions.SortProductsByPrice:
+                            SortProductsByPrice();
                             break;
 
                         case ProductMenuOptions.GetAllProducts:
@@ -80,7 +80,7 @@ namespace ShopApp.Menus
                             return;
 
                         default:
-                            Console.WriteLine("Invalid menu option!");
+                            ConsoleHelper.WriteError("Invalid menu option!");
                             break;
                     }
                 }
@@ -113,7 +113,7 @@ namespace ShopApp.Menus
 
             if (categories.Count == 0)
             {
-                Console.WriteLine("No categories available! Create a category first.");
+                ConsoleHelper.WriteError("No categories available! Create a category first.");
                 return;
             }
 
@@ -163,6 +163,7 @@ namespace ShopApp.Menus
         //}
 
 
+
         private void UpdateProduct()
         {
             var products = _productController.GetAllProducts();
@@ -175,9 +176,26 @@ namespace ShopApp.Menus
 
             GetAllProducts();
 
-            int productId = InputHelper.ReadInt("Enter product ID: ");
+            Product product;
 
-            var product = _productController.GetProductById(productId);
+            while (true)
+            {
+                int productId = InputHelper.ReadInt("Enter product ID: ");
+
+                try
+                {
+                    product = _productController.GetProductById(productId);
+                    break;
+                }
+                catch (NotFoundException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
+                catch (ValidationException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
+            }
 
             Console.WriteLine("===== CURRENT PRODUCT DETAILS =====");
             Console.WriteLine($"Name: {product.ProductName}");
@@ -189,12 +207,64 @@ namespace ShopApp.Menus
             string newName = InputHelper.ReadOptionalString(
                 "Enter new name (Enter to keep current): ");
 
-            string countInput = InputHelper.ReadOptionalString(
-                "Enter new count (Enter to keep current): ");
+            if (string.IsNullOrWhiteSpace(newName))
+            {
+                newName = product.ProductName;
+            }
 
-            string priceInput = InputHelper.ReadOptionalString(
-                "Enter new price (Enter to keep current): ");
+            int newCount = product.Count;
+            decimal newPrice = product.Price;
+            int newCategoryId = product.Category.Id;
 
+            // COUNT VALIDATION
+            while (true)
+            {
+                string countInput = InputHelper.ReadOptionalString(
+                    "Enter new count (Enter to keep current): ");
+
+                if (string.IsNullOrWhiteSpace(countInput))
+                    break;
+
+                if (!int.TryParse(countInput, out newCount))
+                {
+                    ConsoleHelper.WriteError("Count must be a valid integer!");
+                    continue;
+                }
+
+                if (newCount < 0)
+                {
+                    ConsoleHelper.WriteError("Count cannot be negative!");
+                    continue;
+                }
+
+                break;
+            }
+
+            // PRICE VALIDATION
+            while (true)
+            {
+                string priceInput = InputHelper.ReadOptionalString(
+                    "Enter new price (Enter to keep current): ");
+
+                if (string.IsNullOrWhiteSpace(priceInput))
+                    break;
+
+                if (!decimal.TryParse(priceInput, out newPrice))
+                {
+                    ConsoleHelper.WriteError("Price must be a valid decimal number!");
+                    continue;
+                }
+
+                if (newPrice < 0)
+                {
+                    ConsoleHelper.WriteError("Price cannot be negative!");
+                    continue;
+                }
+
+                break;
+            }
+
+            // CATEGORY SELECTION
             var categories = _categoryController.GetAllCategories();
 
             Console.WriteLine("===== AVAILABLE CATEGORIES =====");
@@ -204,78 +274,141 @@ namespace ShopApp.Menus
                 Console.WriteLine($"ID: {category.Id} | Name: {category.CategoryName}");
             }
 
-            string categoryIdInput = InputHelper.ReadOptionalString(
-                "Enter new category ID (Enter to keep current): ");
-
-            int newCount = product.Count;
-            decimal newPrice = product.Price;
-            int newCategoryId = product.Category.Id;
-
-            if (!string.IsNullOrWhiteSpace(countInput))
+            while (true)
             {
-                if (!int.TryParse(countInput, out newCount))
-                    throw new ValidationException("Count must be a valid integer!");
-            }
+                string categoryIdInput = InputHelper.ReadOptionalString(
+                    "Enter new category ID (Enter to keep current): ");
 
-            if (!string.IsNullOrWhiteSpace(priceInput))
-            {
-                if (!decimal.TryParse(priceInput, out newPrice))
-                    throw new ValidationException("Price must be a valid decimal number!");
-            }
+                if (string.IsNullOrWhiteSpace(categoryIdInput))
+                    break;
 
-            if (!string.IsNullOrWhiteSpace(categoryIdInput))
-            {
                 if (!int.TryParse(categoryIdInput, out newCategoryId))
-                    throw new ValidationException("Category ID must be a valid integer!");
+                {
+                    ConsoleHelper.WriteError("Category ID must be a valid integer!");
+                    continue;
+                }
+
+                try
+                {
+                    _categoryController.GetCategoryById(newCategoryId);
+                    break;
+                }
+                catch (NotFoundException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
+                catch (ValidationException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
             }
 
-            if (string.IsNullOrWhiteSpace(newName))
-                newName = product.ProductName;
+            // PRODUCT UPDATE
+            while (true)
+            {
+                try
+                {
+                    _productController.UpdateProduct(
+                        product.Id,
+                        newName,
+                        newCount,
+                        newPrice,
+                        newCategoryId);
 
-            _productController.UpdateProduct(
-                productId,
-                newName,
-                newCount,
-                newPrice,
-                newCategoryId);
-
-            ConsoleHelper.WriteSuccess("✓ Product updated successfully!");
+                    ConsoleHelper.WriteSuccess("✓ Product updated successfully!");
+                    break;
+                }
+                catch (ValidationException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                    break;
+                }
+                catch (AlreadyExistsException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                    newName = InputHelper.ReadString("Enter another product name: ");
+                }
+            }
         }
+
 
         public void DeleteProduct()
         {
+            var products = _productController.GetAllProducts();
+
+            if (products.Count == 0)
+            {
+                Console.WriteLine("No products found!");
+                return;
+            }
+
             GetAllProducts();
-            int productId = InputHelper.ReadInt("Enter product ID: ");
 
-            _productController.DeleteProductById(productId);
+            while (true)
+            {
+                int productId = InputHelper.ReadInt("Enter product ID: ");
 
-            ConsoleHelper.WriteSuccess("✓ Product deleted successfully!");
+                try
+                {
+                    _productController.DeleteProductById(productId);
+
+                    ConsoleHelper.WriteSuccess("✓ Product deleted successfully!");
+                    break;
+                }
+                catch (NotFoundException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
+                catch (ValidationException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
+            }
         }
 
         private void GetProductById()
         {
-            int productId = InputHelper.ReadInt("Enter product ID: ");
+            while (true)
+            {
+                int productId = InputHelper.ReadInt("Enter product ID: ");
 
-            var product = _productController.GetProductById(productId);
+                try
+                {
+                    var product = _productController.GetProductById(productId);
 
-            Console.WriteLine("===== PRODUCT DETAILS =====");
-            Console.WriteLine($"ID: {product.Id}");
-            Console.WriteLine($"Name: {product.ProductName}");
-            Console.WriteLine($"Count: {product.Count}");
-            Console.WriteLine($"Price: {product.Price}");
-            Console.WriteLine($"Category: {product.Category.CategoryName}");
-            Console.WriteLine($"Created At: {product.CreatedAt}");
+                    Console.WriteLine("===== PRODUCT DETAILS =====");
+                    Console.WriteLine($"ID: {product.Id}");
+                    Console.WriteLine($"Name: {product.ProductName}");
+                    Console.WriteLine($"Count: {product.Count}");
+                    Console.WriteLine($"Price: {product.Price}");
+                    Console.WriteLine($"Category: {product.Category.CategoryName}");
+                    Console.WriteLine($"Created At: {product.CreatedAt}");
+
+                    break;
+                }
+                catch (NotFoundException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
+                catch (ValidationException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
+            }
         }
 
         private void SearchProductsByName()
         {
-            string searchTerm = InputHelper.ReadString("Enter product name to search: ");
+            string searchTerm = InputHelper.ReadOptionalString(
+                "Enter product name to search: ");
 
-            var products = _productController.SearchProductsByName(searchTerm);
+            var products = string.IsNullOrWhiteSpace(searchTerm)
+                ? _productController.GetAllProducts()
+                : _productController.SearchProductsByName(searchTerm);
 
             if (products.Count == 0)
             {
-                Console.WriteLine("No matching products found!");
+                ConsoleHelper.WriteWarning("No products found!");
                 return;
             }
 
@@ -283,9 +416,8 @@ namespace ShopApp.Menus
 
             foreach (var product in products)
             {
-                Console.WriteLine($"ID: {product.Id} |" +
-                    $" Name: {product.ProductName} | Count: {product.Count} | " +
-                    $"Price: {product.Price} | Category: {product.Category.CategoryName}");
+                Console.WriteLine(
+                    $"ID: {product.Id} | Name: {product.ProductName} | Count: {product.Count} | Price: {product.Price} | Category: {product.Category.CategoryName}");
             }
         }
 

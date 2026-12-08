@@ -67,7 +67,7 @@ namespace ShopApp.Menus
                             return;
 
                         default:
-                            Console.WriteLine("Invalid menu option!");
+                            ConsoleHelper.WriteError("Invalid menu option!");
                             break;
                     }
                 }
@@ -92,11 +92,26 @@ namespace ShopApp.Menus
 
         private void CreateCategory()
         {
-            string categoryName = InputHelper.ReadString("Enter category name: ");
+            while (true)
+            {
+                string categoryName = InputHelper.ReadString("Enter category name: ");
 
-            _categoryController.CreateCategory(categoryName);
+                try
+                {
+                    _categoryController.CreateCategory(categoryName);
 
-            ConsoleHelper.WriteSuccess("✓ Category created successfully!");
+                    ConsoleHelper.WriteSuccess("✓ Category created successfully!");
+                    break;
+                }
+                catch (ValidationException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
+                catch (AlreadyExistsException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
+            }
         }
 
         //private void UpdateCategory()
@@ -109,6 +124,7 @@ namespace ShopApp.Menus
 
         //    Console.WriteLine("Category updated successfully!");
         //}
+
 
         private void UpdateCategory()
         {
@@ -128,18 +144,35 @@ namespace ShopApp.Menus
 
             Console.WriteLine($"Current category name: {category.CategoryName}");
 
-            string newName = InputHelper.ReadOptionalString(
-                "Enter new category name (press Enter to keep current): ");
-
-            if (string.IsNullOrWhiteSpace(newName))
+            while (true)
             {
-                newName = category.CategoryName;
+                string newName = InputHelper.ReadOptionalString(
+                    "Enter new category name (press Enter to keep current): ");
+
+                if (string.IsNullOrWhiteSpace(newName))
+                {
+                    ConsoleHelper.WriteSuccess("✓ Category name remains unchanged!");
+                    break;
+                }
+
+                try
+                {
+                    _categoryController.UpdateCategory(categoryId, newName);
+
+                    ConsoleHelper.WriteSuccess("✓ Category updated successfully!");
+                    break;
+                }
+                catch (ValidationException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
+                catch (AlreadyExistsException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
             }
-
-            _categoryController.UpdateCategory(categoryId, newName);
-
-            ConsoleHelper.WriteSuccess("✓ Category updated successfully!");
         }
+
 
         //private void DeleteCategory()
         //{
@@ -201,14 +234,30 @@ namespace ShopApp.Menus
 
         private void GetCategoryById()
         {
-            int categoryId = InputHelper.ReadInt("Enter category ID: ");
+            while (true)
+            {
+                int categoryId = InputHelper.ReadInt("Enter category ID: ");
 
-            var category = _categoryController.GetCategoryById(categoryId);
+                try
+                {
+                    var category = _categoryController.GetCategoryById(categoryId);
 
-            Console.WriteLine("===== CATEGORY DETAILS =====");
-            Console.WriteLine($"ID: {category.Id}");
-            Console.WriteLine($"Name: {category.CategoryName}");
-            Console.WriteLine($"Created At: {category.CreatedAt}");
+                    Console.WriteLine("===== CATEGORY DETAILS =====");
+                    Console.WriteLine($"ID: {category.Id}");
+                    Console.WriteLine($"Name: {category.CategoryName}");
+                    Console.WriteLine($"Created At: {category.CreatedAt}");
+
+                    break;
+                }
+                catch (NotFoundException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
+                catch (ValidationException ex)
+                {
+                    ConsoleHelper.WriteError(ex.Message);
+                }
+            }
         }
 
         private void SortCategoriesByName()

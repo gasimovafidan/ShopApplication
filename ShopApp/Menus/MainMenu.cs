@@ -62,7 +62,7 @@ namespace ShopApp.Menus
                         ConsoleHelper.WritePink("Thank you for using Shop Application! ");
                         return;
                     default:
-                        Console.WriteLine("Invalid menu option!");
+                        ConsoleHelper.WriteError("Invalid menu option!");
                         break;
                 }
             }

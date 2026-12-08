@@ -59,7 +59,7 @@ namespace ShopApp.Helpers
 
                 if (string.IsNullOrWhiteSpace(input))
                 {
-                    ConsoleHelper.WriteWarning("Input cannot be empty! Please try again.");
+                    ConsoleHelper.WriteError("Input cannot be empty! Please try again.");
                     continue;
                 }
 
@@ -72,7 +72,7 @@ namespace ShopApp.Helpers
         public static string ReadOptionalString(string message)
         {
             ConsoleHelper.WriteInput(message);
-            return Console.ReadLine()?.Trim() ?? string.Empty;
+            return Console.ReadLine()?.Trim() ?? string.Empty;// Reads user input, removes leading and trailing spaces, and returns an empty string if input is null.
         }
     }
 }

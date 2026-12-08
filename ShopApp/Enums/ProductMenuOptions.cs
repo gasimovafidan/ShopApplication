@@ -14,8 +14,8 @@ namespace ShopApp.Enums
         DeleteProduct = 3,
         GetProductById = 4,
         SearchProductsByName = 5,
-        SortProductsByPrice = 6,
-        FilterProductsByCategoryName = 7,
+        FilterProductsByCategoryName = 6,
+        SortProductsByPrice = 7,
         GetAllProducts = 8
     }
 }
