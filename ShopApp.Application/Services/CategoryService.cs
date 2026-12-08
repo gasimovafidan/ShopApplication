@@ -25,7 +25,8 @@ namespace ShopApp.Application.Services
             //    throw new ArgumentException("Category cannot be empty!");
             //}
             categoryName=ValidateCategoryName(categoryName);
-            if(_categoryRepository.CategoryExistsByName(categoryName))
+            categoryName = FormatCategoryName(categoryName);
+            if (_categoryRepository.CategoryExistsByName(categoryName))
             {
                 throw new ArgumentException("Category already exists!");
             }
@@ -94,6 +95,8 @@ namespace ShopApp.Application.Services
 
             newName = ValidateCategoryName(newName);
 
+            newName = FormatCategoryName(newName);
+
             if (string.Equals(category.CategoryName, newName, StringComparison.Ordinal))
                 return category;
 
@@ -127,6 +130,12 @@ namespace ShopApp.Application.Services
                 throw new ArgumentException("Category name cannot contain special characters!");
 
             return categoryName;
+        }
+
+
+        private string FormatCategoryName(string categoryName)
+        {
+            return System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(categoryName.ToLower());
         }
     }
 }

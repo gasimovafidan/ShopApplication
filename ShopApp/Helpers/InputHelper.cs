@@ -53,9 +53,27 @@ namespace ShopApp.Helpers
 
         public static string ReadString(string message)
         {
-            Console.Write(message);
+            while (true)
+            {
+                Console.Write(message);
+                string input = Console.ReadLine() ?? "";
 
-            return Console.ReadLine() ?? string.Empty;
+                if (string.IsNullOrWhiteSpace(input))
+                {
+                    Console.WriteLine("Input cannot be empty! Please try again.");
+                    continue;
+                }
+
+                return input;
+            }
+        }
+
+
+
+        public static string ReadOptionalString(string message)
+        {
+            Console.Write(message);
+            return Console.ReadLine()?.Trim() ?? string.Empty;
         }
     }
 }

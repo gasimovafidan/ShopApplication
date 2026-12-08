@@ -18,13 +18,53 @@ namespace ShopApp.Application.Services
             _categoryRepository = categoryRepository;
         }
 
+        //public void CreateProduct(string name, int count, decimal price, int categoryId)
+        //{
+        //    if (string.IsNullOrWhiteSpace(name))
+        //    {
+        //        throw new Exception("Product name cannot be null!");
+        //    }
+        //    name= name.Trim();
+
+        //    if (!name.Any(char.IsLetter))
+        //    {
+        //        throw new ArgumentException("Product name must contain at least one letter!");
+        //    }
+
+        //    if (name.Any(c => !char.IsLetterOrDigit(c) && c != ' '))
+        //    {
+        //        throw new ArgumentException("Product name cannot contain special characters!");
+        //    }
+
+        //    if (count < 0)
+        //    {
+        //        throw new Exception("Product count cannot be negative!");
+        //    }
+        //    if (price < 0)
+        //    {
+        //        throw new Exception( "Product price cannot be negative!");
+        //    }
+        //    if (categoryId <= 0)
+        //    {
+        //        throw new Exception("Category ID must be greater than zero.");
+        //    }
+        //    var category= _categoryRepository.GetCategoryById(categoryId);
+        //    if (category == null)
+        //    {
+        //        throw new Exception("Category not found!");
+        //    }
+        //    Product product = new Product(_productRepository.GenerateProductId(), name, count, price, category);
+        //    _productRepository.AddProduct(product);
+        //}
+
+
         public void CreateProduct(string name, int count, decimal price, int categoryId)
         {
             if (string.IsNullOrWhiteSpace(name))
             {
                 throw new Exception("Product name cannot be null!");
             }
-            name= name.Trim();
+            name = name.Trim();
 
             if (!name.Any(char.IsLetter))
             {
@@ -36,19 +76,24 @@ namespace ShopApp.Application.Services
                 throw new ArgumentException("Product name cannot contain special characters!");
             }
 
+            if (_productRepository.ProductExistsByName(name))
+            {
+                throw new ArgumentException("A product with this name already exists!");
+            }
+
             if (count < 0)
             {
                 throw new Exception("Product count cannot be negative!");
             }
             if (price < 0)
             {
-                throw new Exception( "Product price cannot be negative!");
+                throw new Exception("Product price cannot be negative!");
             }
             if (categoryId <= 0)
             {
                 throw new Exception("Category ID must be greater than zero.");
             }
-            var category= _categoryRepository.GetCategoryById(categoryId);
+            var category = _categoryRepository.GetCategoryById(categoryId);
             if (category == null)
             {
                 throw new Exception("Category not found!");
@@ -123,13 +168,66 @@ namespace ShopApp.Application.Services
             return _productRepository.GetAllProducts().OrderBy(p => p.Price).ToList();
         }
 
+        //public Product UpdateProduct(int productId, string name, int count, decimal price, int categoryId)
+        //{
+        //    if(productId <= 0)
+        //    {
+        //        throw new Exception("Invalid product id (Product Id must be greater than 0!)");
+        //    }
+        //    var product= _productRepository.GetProductById(productId);
+        //    if (product == null)
+        //    {
+        //        throw new Exception($"Product with ID {productId} was not found.");
+        //    }
+        //    if (string.IsNullOrWhiteSpace(name))
+        //    {
+        //        throw new Exception("Product name cannot be null!");
+        //    }
+        //    name = name.Trim();
+
+        //    if (!name.Any(char.IsLetter))
+        //    {
+        //        throw new ArgumentException("Product name must contain at least one letter!");
+        //    }
+
+        //    if (name.Any(c => !char.IsLetterOrDigit(c) && c != ' '))
+        //    {
+        //        throw new ArgumentException("Product name cannot contain special characters!");
+        //    }
+
+        //    if (count < 0)
+        //    {
+        //        throw new Exception("Product count cannot be negative!");
+        //    }
+        //    if (price < 0)
+        //    {
+        //        throw new Exception("Price cannot be negative!");
+        //    }
+        //    if (categoryId <= 0)
+        //    {
+        //        throw new Exception("Category ID must be greater than zero.");
+        //    }
+        //    var category = _categoryRepository.GetCategoryById(categoryId);
+        //    if (category == null)
+        //    {
+        //        throw new Exception("Category not found!");
+        //    }
+        //    product.ProductName=name;
+        //    product.Price=price;
+        //    product.Count=count;
+        //    product.Category=category;
+        //    _productRepository.UpdateProduct(product);
+        //    return product;
+        //}
+
+
         public Product UpdateProduct(int productId, string name, int count, decimal price, int categoryId)
         {
-            if(productId <= 0)
+            if (productId <= 0)
             {
                 throw new Exception("Invalid product id (Product Id must be greater than 0!)");
             }
-            var product= _productRepository.GetProductById(productId);
+            var product = _productRepository.GetProductById(productId);
             if (product == null)
             {
                 throw new Exception($"Product with ID {productId} was not found.");
@@ -150,6 +248,11 @@ namespace ShopApp.Application.Services
                 throw new ArgumentException("Product name cannot contain special characters!");
             }
 
+            if (_productRepository.ProductExistsByName(name, productId))
+            {
+                throw new ArgumentException("A product with this name already exists!");
+            }
+
             if (count < 0)
             {
                 throw new Exception("Product count cannot be negative!");
@@ -167,10 +270,10 @@ namespace ShopApp.Application.Services
             {
                 throw new Exception("Category not found!");
             }
-            product.ProductName=name;
-            product.Price=price;
-            product.Count=count;
-            product.Category=category;
+            product.ProductName = name;
+            product.Price = price;
+            product.Count = count;
+            product.Category = category;
             _productRepository.UpdateProduct(product);
             return product;
         }

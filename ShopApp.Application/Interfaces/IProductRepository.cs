@@ -19,5 +19,9 @@ namespace ShopApp.Application.Interfaces
         List<Product> GetAllProducts();
         void DeleteProductsByCategoryId(int categoryId);
 
+        bool ProductExistsByName(string productName);
+
+        bool ProductExistsByName(string productName, int productId);
+
     }
 }

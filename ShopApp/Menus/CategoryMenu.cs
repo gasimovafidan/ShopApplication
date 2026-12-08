@@ -12,9 +12,11 @@ namespace ShopApp.Menus
     public class CategoryMenu
     {
         private readonly CategoryController _categoryController;
-        public CategoryMenu(CategoryController categoryController)
+        private readonly ProductController _productController;
+        public CategoryMenu(CategoryController categoryController, ProductController productController)
         {
             _categoryController = categoryController;
+            _productController = productController;
         }
 
         public void Show()
@@ -82,25 +84,105 @@ namespace ShopApp.Menus
             Console.WriteLine("Category created successfully!");
         }
 
+        //private void UpdateCategory()
+        //{
+        //    GetAllCategories();
+        //    int categoryId = InputHelper.ReadInt("Enter category ID:");
+        //    string newName= InputHelper.ReadString("Enter new category name: ");
+
+        //    _categoryController.UpdateCategory(categoryId, newName);
+
+        //    Console.WriteLine("Category updated successfully!");
+        //}
+
         private void UpdateCategory()
         {
-            int categoryId = InputHelper.ReadInt("Enter category ID:");
-            string newName= InputHelper.ReadString("Enter new category name: ");
+            var categories = _categoryController.GetAllCategories();
+
+            if (categories.Count == 0)
+            {
+                Console.WriteLine("No categories found!");
+                return;
+            }
+
+            GetAllCategories();
+
+            int categoryId = InputHelper.ReadInt("Enter category ID: ");
+
+            var category = _categoryController.GetCategoryById(categoryId);
+
+            Console.WriteLine($"Current category name: {category.CategoryName}");
+
+            string newName = InputHelper.ReadOptionalString(
+                "Enter new category name (press Enter to keep current): ");
+
+            if (string.IsNullOrWhiteSpace(newName))
+            {
+                newName = category.CategoryName;
+            }
 
             _categoryController.UpdateCategory(categoryId, newName);
 
             Console.WriteLine("Category updated successfully!");
         }
 
+        //private void DeleteCategory()
+        //{
+        //    GetAllCategories();
+        //    int categoryId = InputHelper.ReadInt("Enter category ID: ");
+
+        //    _categoryController.DeleteCategoryById(categoryId);
+
+        //    Console.WriteLine("Category deleted successfully!");
+        //}
+
+
         private void DeleteCategory()
         {
+            var categories = _categoryController.GetAllCategories();
+
+            if (categories.Count == 0)
+            {
+                Console.WriteLine("No categories found!");
+                return;
+            }
+
+            GetAllCategories();
+
             int categoryId = InputHelper.ReadInt("Enter category ID: ");
+
+            var category = _categoryController.GetCategoryById(categoryId);
+
+            var products = _productController.GetAllProducts()
+                .Where(p => p.Category.Id == categoryId)
+                .ToList();
+
+            if (products.Count > 0)
+            {
+                Console.WriteLine($"Category '{category.CategoryName}' contains {products.Count} product(s)!");
+                Console.WriteLine("Deleting this category will also delete all its products.");
+
+                Console.Write("Are you sure you want to continue? (Y/N): ");
+
+                string confirmation = Console.ReadLine()?.Trim().ToUpper() ?? "";
+
+                if (confirmation == "N")
+                {
+                    Console.WriteLine("Category deletion cancelled!");
+                    return;
+                }
+
+                if (confirmation != "Y")
+                {
+                    Console.WriteLine("Invalid choice! Deletion cancelled.");
+                    return;
+                }
+            }
 
             _categoryController.DeleteCategoryById(categoryId);
 
-            Console.WriteLine("Category deleted successfully!");
+            Console.WriteLine("Category and its products deleted successfully!");
         }
-
 
         private void GetCategoryById()
         {
@@ -132,16 +214,40 @@ namespace ShopApp.Menus
             }
         }
 
+        //private void SearchCategoriesByName()
+        //{
+        //    string searchTerm = InputHelper.ReadString("Enter category name to search:");
+
+        //    var categories= _categoryController.SearchCategoriesByName(searchTerm);
+        //    if (categories.Count == 0)
+        //    {
+        //        Console.WriteLine("No matching categories found!");
+        //        return;
+        //    }
+        //    Console.WriteLine("===== SEARCH RESULTS =====");
+
+        //    foreach (var category in categories)
+        //    {
+        //        Console.WriteLine(
+        //            $"ID: {category.Id} | Name: {category.CategoryName} | Created At: {category.CreatedAt}");
+        //    }
+        //}
+
+
         private void SearchCategoriesByName()
         {
-            string searchTerm = InputHelper.ReadString("Enter category name to search:");
+            string searchTerm = InputHelper.ReadOptionalString("Enter category name to search: ");
 
-            var categories= _categoryController.SearchCategoriesByName(searchTerm);
+            var categories = string.IsNullOrWhiteSpace(searchTerm)
+                ? _categoryController.GetAllCategories()//true
+                : _categoryController.SearchCategoriesByName(searchTerm);//false
+
             if (categories.Count == 0)
             {
-                Console.WriteLine("No matching categories found!");
+                Console.WriteLine("No categories found!");
                 return;
             }
+
             Console.WriteLine("===== SEARCH RESULTS =====");
 
             foreach (var category in categories)

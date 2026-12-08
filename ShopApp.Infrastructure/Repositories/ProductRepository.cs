@@ -112,5 +112,16 @@ namespace ShopApp.Infrastructure.Repositories
 
             _context.Products[index] = product;
         }
+
+        public bool ProductExistsByName(string productName)
+        {
+            return _context.Products.Any(p => string.Equals(p.ProductName, productName, StringComparison.OrdinalIgnoreCase));
+        }
+
+
+        public bool ProductExistsByName(string productName, int productId)
+        {
+            return _context.Products.Any(p => p.Id != productId && string.Equals( p.ProductName, productName, StringComparison.OrdinalIgnoreCase));
+        }
     }
 }
