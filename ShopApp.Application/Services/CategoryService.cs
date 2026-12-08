@@ -1,5 +1,6 @@
 ﻿using ShopApp.Application.Interfaces;
 using ShopApp.Domain.Entities;
+using ShopApp.Application.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,7 +29,7 @@ namespace ShopApp.Application.Services
             categoryName = FormatCategoryName(categoryName);
             if (_categoryRepository.CategoryExistsByName(categoryName))
             {
-                throw new ArgumentException("Category already exists!");
+                throw new AlreadyExistsException("Category already exists!");
             }
             
             Category category= new Category(_categoryRepository.GenerateCategoryId(),categoryName);
@@ -39,12 +40,12 @@ namespace ShopApp.Application.Services
         {
             if (categoryId <= 0)
             {
-                throw new Exception("Invalid category id (Category Id must be greater than 0!)");
+                throw new ValidationException("Invalid category id (Category Id must be greater than 0!)");
             }
             var category = _categoryRepository.GetCategoryById(categoryId);
             if (category == null)
             {
-                throw new Exception($"Category with ID {categoryId} was not found.");
+                throw new NotFoundException($"Category with ID {categoryId} was not found.");
             }
             _productRepository.DeleteProductsByCategoryId(categoryId);
 
@@ -60,12 +61,12 @@ namespace ShopApp.Application.Services
         {
             if(categoryId <= 0)
             {
-                throw new Exception("Invalid category id (Category Id must be greater than 0!)");
+                throw new ValidationException("Invalid category id (Category Id must be greater than 0!)");
             }
             var category = _categoryRepository.GetCategoryById(categoryId);
             if (category == null)
             {
-                throw new Exception($"Category with ID {categoryId} was not found.");
+                throw new NotFoundException($"Category with ID {categoryId} was not found.");
             }
             return category;
         }
@@ -74,7 +75,7 @@ namespace ShopApp.Application.Services
         {
             if (string.IsNullOrWhiteSpace(searchTerm))
             {
-                throw new Exception("Invalid search term");
+                throw new ValidationException("Invalid search term");
             }
             searchTerm = searchTerm.Trim();
             return _categoryRepository.GetAllCategories().Where(c=>c.CategoryName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)).ToList();
@@ -87,11 +88,11 @@ namespace ShopApp.Application.Services
 
         public Category UpdateCategory(int categoryId, string newName)
         {
-            if (categoryId <= 0) throw new ArgumentException("Category Id must be greater than 0!");
+            if (categoryId <= 0) throw new ValidationException("Category Id must be greater than 0!");
 
             var category = _categoryRepository.GetCategoryById(categoryId);
 
-            if (category == null) throw new Exception($"Category with ID {categoryId} was not found.");
+            if (category == null) throw new NotFoundException($"Category with ID {categoryId} was not found.");
 
             newName = ValidateCategoryName(newName);
 
@@ -101,7 +102,7 @@ namespace ShopApp.Application.Services
                 return category;
 
             if (_categoryRepository.CategoryExistsByName(newName, categoryId))
-                throw new ArgumentException("A category with this name already exists!");
+                throw new AlreadyExistsException("A category with this name already exists!");
 
             category.CategoryName = newName;
 
@@ -113,21 +114,21 @@ namespace ShopApp.Application.Services
         private string ValidateCategoryName(string categoryName)
         {
             if (string.IsNullOrWhiteSpace(categoryName))
-                throw new ArgumentException("Category name cannot be empty!");
+                throw new ValidationException("Category name cannot be empty!");
 
             categoryName = categoryName.Trim();
 
             if (categoryName.Length < 2 || categoryName.Length > 50)
-                throw new ArgumentException("Category name must be between 2 and 50 characters!");
+                throw new ValidationException("Category name must be between 2 and 50 characters!");
 
             if (!categoryName.Any(char.IsLetter))
-                throw new ArgumentException("Category name must contain at least one letter!");
+                throw new ValidationException("Category name must contain at least one letter!");
 
             if (categoryName.Any(char.IsDigit))
-                throw new ArgumentException("Category name cannot contain numbers!");
+                throw new ValidationException("Category name cannot contain numbers!");
 
             if (categoryName.Any(c => !char.IsLetter(c) && c != ' ' && c != '&'))
-                throw new ArgumentException("Category name cannot contain special characters!");
+                throw new ValidationException("Category name cannot contain special characters!");
 
             return categoryName;
         }

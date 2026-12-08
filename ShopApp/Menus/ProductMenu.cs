@@ -1,6 +1,7 @@
 ﻿using ShopApp.Controller;
 using ShopApp.Domain.Entities;
 using ShopApp.Enums;
+using ShopApp.Application.Exceptions;
 using ShopApp.Helpers;
 using System;
 using System.Collections.Generic;
@@ -24,16 +25,18 @@ namespace ShopApp.Menus
         {
             while (true)
             {
-                Console.WriteLine("===== PRODUCT MENU =====");
-                Console.WriteLine("1. Create Product");
-                Console.WriteLine("2. Update Product");
-                Console.WriteLine("3. Delete Product");
-                Console.WriteLine("4. Get Product By ID");
-                Console.WriteLine("5. Search Products By Name");
-                Console.WriteLine("6. Sort Products By Price");
-                Console.WriteLine("7. Filter Products By Category Name");
-                Console.WriteLine("8. Get All Products");
-                Console.WriteLine("0. Back");
+                ConsoleHelper.WritePink("╔══════════════════════════════╗");
+                ConsoleHelper.WritePink("        PRODUCT MENU");
+                ConsoleHelper.WritePink("╚══════════════════════════════╝");
+                ConsoleHelper.WriteTurquoise("1. Create Product");
+                ConsoleHelper.WriteTurquoise("2. Update Product");
+                ConsoleHelper.WriteTurquoise("3. Delete Product");
+                ConsoleHelper.WriteTurquoise("4. Get Product By ID");
+                ConsoleHelper.WriteTurquoise("5. Search Products By Name");
+                ConsoleHelper.WriteTurquoise("6. Filter Products By Category");
+                ConsoleHelper.WriteTurquoise("7. Sort Products By Price");
+                ConsoleHelper.WriteTurquoise("8. Get All Products");
+                ConsoleHelper.WriteGold("0. Back");
 
                 int choice = InputHelper.ReadInt("Choose an option: ");
 
@@ -81,9 +84,21 @@ namespace ShopApp.Menus
                             break;
                     }
                 }
+                catch (ValidationException ex)
+                {
+                    Console.WriteLine($"Validation Error: {ex.Message}");
+                }
+                catch (NotFoundException ex)
+                {
+                    Console.WriteLine($"Not Found: {ex.Message}");
+                }
+                catch (AlreadyExistsException ex)
+                {
+                    Console.WriteLine($"Duplicate Error: {ex.Message}");
+                }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"Error:{ex.Message}");
+                    Console.WriteLine($"Unexpected Error: {ex.Message}");
                 }
 
 
@@ -115,7 +130,7 @@ namespace ShopApp.Menus
             
             _productController.CreateProduct(name, count, price, categoryId);
 
-            Console.WriteLine("Product created successfully!");
+            ConsoleHelper.WriteSuccess("✓ Product created successfully!");
 
         }
 
@@ -164,7 +179,7 @@ namespace ShopApp.Menus
 
             var product = _productController.GetProductById(productId);
 
-            Console.WriteLine("\n===== CURRENT PRODUCT DETAILS =====");
+            Console.WriteLine("===== CURRENT PRODUCT DETAILS =====");
             Console.WriteLine($"Name: {product.ProductName}");
             Console.WriteLine($"Count: {product.Count}");
             Console.WriteLine($"Price: {product.Price}");
@@ -182,7 +197,7 @@ namespace ShopApp.Menus
 
             var categories = _categoryController.GetAllCategories();
 
-            Console.WriteLine("\n===== AVAILABLE CATEGORIES =====");
+            Console.WriteLine("===== AVAILABLE CATEGORIES =====");
 
             foreach (var category in categories)
             {
@@ -199,19 +214,19 @@ namespace ShopApp.Menus
             if (!string.IsNullOrWhiteSpace(countInput))
             {
                 if (!int.TryParse(countInput, out newCount))
-                    throw new ArgumentException("Count must be a valid integer!");
+                    throw new ValidationException("Count must be a valid integer!");
             }
 
             if (!string.IsNullOrWhiteSpace(priceInput))
             {
                 if (!decimal.TryParse(priceInput, out newPrice))
-                    throw new ArgumentException("Price must be a valid decimal number!");
+                    throw new ValidationException("Price must be a valid decimal number!");
             }
 
             if (!string.IsNullOrWhiteSpace(categoryIdInput))
             {
                 if (!int.TryParse(categoryIdInput, out newCategoryId))
-                    throw new ArgumentException("Category ID must be a valid integer!");
+                    throw new ValidationException("Category ID must be a valid integer!");
             }
 
             if (string.IsNullOrWhiteSpace(newName))
@@ -224,7 +239,7 @@ namespace ShopApp.Menus
                 newPrice,
                 newCategoryId);
 
-            Console.WriteLine("Product updated successfully!");
+            ConsoleHelper.WriteSuccess("✓ Product updated successfully!");
         }
 
         public void DeleteProduct()
@@ -234,7 +249,7 @@ namespace ShopApp.Menus
 
             _productController.DeleteProductById(productId);
 
-            Console.WriteLine("Product deleted successfully!");
+            ConsoleHelper.WriteSuccess("✓ Product deleted successfully!");
         }
 
         private void GetProductById()

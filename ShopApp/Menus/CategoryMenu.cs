@@ -1,4 +1,5 @@
-﻿using ShopApp.Controller;
+﻿using ShopApp.Application.Exceptions;
+using ShopApp.Controller;
 using ShopApp.Enums;
 using ShopApp.Helpers;
 using System;
@@ -23,15 +24,17 @@ namespace ShopApp.Menus
         {
             while (true)
             {
-                Console.WriteLine("===== CATEGORY MENU =====");
-                Console.WriteLine("1. Create Category");
-                Console.WriteLine("2. Update Category");
-                Console.WriteLine("3. Delete Category");
-                Console.WriteLine("4. Get Category By ID");
-                Console.WriteLine("5. Sort Categories By Name");
-                Console.WriteLine("6. Search Categories By Name");
-                Console.WriteLine("7. Get All Categories");
-                Console.WriteLine("0. Back");
+                ConsoleHelper.WritePink("╔══════════════════════════════╗");
+                ConsoleHelper.WritePink("       CATEGORY MENU");
+                ConsoleHelper.WritePink("╚══════════════════════════════╝");
+                ConsoleHelper.WriteTurquoise("1. Create Category");
+                ConsoleHelper.WriteTurquoise("2. Update Category");
+                ConsoleHelper.WriteTurquoise("3. Delete Category");
+                ConsoleHelper.WriteTurquoise("4. Get Category By ID");
+                ConsoleHelper.WriteTurquoise("5. Sort Categories By Name");
+                ConsoleHelper.WriteTurquoise("6. Search Categories By Name");
+                ConsoleHelper.WriteTurquoise("7. Get All Categories");
+                ConsoleHelper.WriteGold("0. Back");
 
                 int choice = InputHelper.ReadInt("Choose an option: ");
 
@@ -68,9 +71,21 @@ namespace ShopApp.Menus
                             break;
                     }
                 }
+                catch (ValidationException ex)
+                {
+                    ConsoleHelper.WriteError($"Validation Error: {ex.Message}");
+                }
+                catch (NotFoundException ex)
+                {
+                    ConsoleHelper.WriteError($"Not Found: {ex.Message}");
+                }
+                catch (AlreadyExistsException ex)
+                {
+                    ConsoleHelper.WriteError($"Duplicate Error: {ex.Message}");
+                }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"Error:{ex.Message}");
+                    ConsoleHelper.WriteError($"Unexpected Error: {ex.Message}");
                 }
             }
         }
@@ -81,7 +96,7 @@ namespace ShopApp.Menus
 
             _categoryController.CreateCategory(categoryName);
 
-            Console.WriteLine("Category created successfully!");
+            ConsoleHelper.WriteSuccess("✓ Category created successfully!");
         }
 
         //private void UpdateCategory()
@@ -123,7 +138,7 @@ namespace ShopApp.Menus
 
             _categoryController.UpdateCategory(categoryId, newName);
 
-            Console.WriteLine("Category updated successfully!");
+            ConsoleHelper.WriteSuccess("✓ Category updated successfully!");
         }
 
         //private void DeleteCategory()
@@ -154,7 +169,7 @@ namespace ShopApp.Menus
             var category = _categoryController.GetCategoryById(categoryId);
 
             var products = _productController.GetAllProducts()
-                .Where(p => p.Category.Id == categoryId)
+                .Where(p => p.Category != null && p.Category.Id == categoryId)
                 .ToList();
 
             if (products.Count > 0)
@@ -168,7 +183,7 @@ namespace ShopApp.Menus
 
                 if (confirmation == "N")
                 {
-                    Console.WriteLine("Category deletion cancelled!");
+                    ConsoleHelper.WriteWarning(" Category deletion cancelled!");
                     return;
                 }
 
@@ -181,7 +196,7 @@ namespace ShopApp.Menus
 
             _categoryController.DeleteCategoryById(categoryId);
 
-            Console.WriteLine("Category and its products deleted successfully!");
+            ConsoleHelper.WriteSuccess("✓ Category and its products deleted successfully!");
         }
 
         private void GetCategoryById()

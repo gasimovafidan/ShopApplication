@@ -1,5 +1,6 @@
 ﻿using ShopApp.Application.Interfaces;
 using ShopApp.Domain.Entities;
+using ShopApp.Application.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -62,41 +63,41 @@ namespace ShopApp.Application.Services
         {
             if (string.IsNullOrWhiteSpace(name))
             {
-                throw new Exception("Product name cannot be null!");
+                throw new ValidationException("Product name cannot be null!");
             }
             name = name.Trim();
 
             if (!name.Any(char.IsLetter))
             {
-                throw new ArgumentException("Product name must contain at least one letter!");
+                throw new ValidationException("Product name must contain at least one letter!");
             }
 
             if (name.Any(c => !char.IsLetterOrDigit(c) && c != ' '))
             {
-                throw new ArgumentException("Product name cannot contain special characters!");
+                throw new ValidationException("Product name cannot contain special characters!");
             }
 
             if (_productRepository.ProductExistsByName(name))
             {
-                throw new ArgumentException("A product with this name already exists!");
+                throw new AlreadyExistsException("A product with this name already exists!");
             }
 
             if (count < 0)
             {
-                throw new Exception("Product count cannot be negative!");
+                throw new ValidationException("Product count cannot be negative!");
             }
             if (price < 0)
             {
-                throw new Exception("Product price cannot be negative!");
+                throw new ValidationException("Product price cannot be negative!");
             }
             if (categoryId <= 0)
             {
-                throw new Exception("Category ID must be greater than zero.");
+                throw new ValidationException("Category ID must be greater than zero.");
             }
             var category = _categoryRepository.GetCategoryById(categoryId);
             if (category == null)
             {
-                throw new Exception("Category not found!");
+                throw new NotFoundException("Category not found!");
             }
             Product product = new Product(_productRepository.GenerateProductId(), name, count, price, category);
             _productRepository.AddProduct(product);
@@ -106,12 +107,12 @@ namespace ShopApp.Application.Services
         {
             if (productId <= 0)
             {
-                throw new Exception("Invalid product id (Product Id must be greater than 0!)");
+                throw new ValidationException("Invalid product id (Product Id must be greater than 0!)");
             }
             var product = _productRepository.GetProductById(productId);
             if (product == null)
             {
-                throw new Exception($"Product with ID {productId} was not found.");
+                throw new NotFoundException($"Product with ID {productId} was not found.");
             }
             _productRepository.DeleteProduct(product);
         }
@@ -120,17 +121,14 @@ namespace ShopApp.Application.Services
         {
             if (string.IsNullOrWhiteSpace(categoryName))
             {
-                throw new Exception("Category name cannot be empty!");
+                throw new ValidationException("Category name cannot be empty!");
             }
 
             categoryName = categoryName.Trim();
 
             return _productRepository.GetAllProducts()
                 .Where(p => p.Category != null && // prevent null reference exception
-                            p.Category.CategoryName.Equals(
-                                categoryName,
-                                StringComparison.OrdinalIgnoreCase))
-                .ToList();
+                            p.Category.CategoryName.Equals(categoryName,StringComparison.OrdinalIgnoreCase)).ToList();
         }
 
         public List<Product> GetAllProducts()
@@ -142,12 +140,12 @@ namespace ShopApp.Application.Services
         {
             if (productId <= 0)
             {
-                throw new Exception("Invalid product id (Product Id must be greater than 0!)");
+                throw new ValidationException("Invalid product id (Product Id must be greater than 0!)");
             }
             var product = _productRepository.GetProductById(productId);
             if (product == null)
             {
-                throw new Exception($"Product with ID {productId} was not found.");
+                throw new NotFoundException($"Product with ID {productId} was not found.");
             }
             return product;
         }
@@ -156,7 +154,7 @@ namespace ShopApp.Application.Services
         {
             if (string.IsNullOrWhiteSpace(searchTerm))
             {
-                throw new Exception("Invalid search term");
+                throw new ValidationException("Invalid search term");
             }
             searchTerm = searchTerm.Trim();
             return _productRepository.GetAllProducts().Where(p=>p.ProductName.Contains
@@ -225,50 +223,50 @@ namespace ShopApp.Application.Services
         {
             if (productId <= 0)
             {
-                throw new Exception("Invalid product id (Product Id must be greater than 0!)");
+                throw new ValidationException("Invalid product id (Product Id must be greater than 0!)");
             }
             var product = _productRepository.GetProductById(productId);
             if (product == null)
             {
-                throw new Exception($"Product with ID {productId} was not found.");
+                throw new NotFoundException($"Product with ID {productId} was not found.");
             }
             if (string.IsNullOrWhiteSpace(name))
             {
-                throw new Exception("Product name cannot be null!");
+                throw new ValidationException("Product name cannot be null!");
             }
             name = name.Trim();
 
             if (!name.Any(char.IsLetter))
             {
-                throw new ArgumentException("Product name must contain at least one letter!");
+                throw new ValidationException("Product name must contain at least one letter!");
             }
 
             if (name.Any(c => !char.IsLetterOrDigit(c) && c != ' '))
             {
-                throw new ArgumentException("Product name cannot contain special characters!");
+                throw new ValidationException("Product name cannot contain special characters!");
             }
 
             if (_productRepository.ProductExistsByName(name, productId))
             {
-                throw new ArgumentException("A product with this name already exists!");
+                throw new AlreadyExistsException("A product with this name already exists!");
             }
 
             if (count < 0)
             {
-                throw new Exception("Product count cannot be negative!");
+                throw new ValidationException("Product count cannot be negative!");
             }
             if (price < 0)
             {
-                throw new Exception("Price cannot be negative!");
+                throw new ValidationException("Price cannot be negative!");
             }
             if (categoryId <= 0)
             {
-                throw new Exception("Category ID must be greater than zero.");
+                throw new ValidationException("Category ID must be greater than zero.");
             }
             var category = _categoryRepository.GetCategoryById(categoryId);
             if (category == null)
             {
-                throw new Exception("Category not found!");
+                throw new NotFoundException("Category not found!");
             }
             product.ProductName = name;
             product.Price = price;

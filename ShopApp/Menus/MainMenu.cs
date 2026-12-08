@@ -26,12 +26,23 @@ namespace ShopApp.Menus
         {
             while (true)
             {
-                Console.WriteLine("===== MAIN MENU =====");
-                Console.WriteLine("1. Category Operations");
-                Console.WriteLine("2. Product Operations");
-                Console.WriteLine("0. Exit");
+                ConsoleHelper.WritePink("╔══════════════════════════════════╗");
+                ConsoleHelper.WritePink("         SHOP APPLICATION");
+                ConsoleHelper.WritePink("╚══════════════════════════════════╝");
+                ConsoleHelper.WritePink("   Welcome to Shop Management System!");
+                Console.WriteLine();
 
-                int choice= InputHelper.ReadInt("Choose an option:");
+                ConsoleHelper.WriteTurquoise("1. Category Operations");
+                ConsoleHelper.WriteTurquoise("2. Product Operations");
+                ConsoleHelper.WriteGold("0. Exit");
+
+                Console.WriteLine();
+
+                Console.ForegroundColor = ConsoleColor.Magenta;
+                Console.Write(" Choose an option: ");
+                Console.ResetColor();
+
+                int choice= InputHelper.ReadInt("");
 
                 switch((MainMenuOptions)choice)
                 {
@@ -48,7 +59,7 @@ namespace ShopApp.Menus
                         _productMenu.Show();
                         break;
                     case MainMenuOptions.Exit:
-                        Console.WriteLine("Goodbye!");
+                        ConsoleHelper.WritePink("Thank you for using Shop Application! ");
                         return;
                     default:
                         Console.WriteLine("Invalid menu option!");

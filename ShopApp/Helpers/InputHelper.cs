@@ -18,7 +18,7 @@ namespace ShopApp.Helpers
         {
             while (true)
             {
-                Console.Write(message);
+                ConsoleHelper.WriteInput(message);
 
                 string? input = Console.ReadLine();
 
@@ -27,7 +27,7 @@ namespace ShopApp.Helpers
                     return result;
                 }
 
-                Console.WriteLine("Invalid input! Please enter a valid integer.");
+                ConsoleHelper.WriteError("Invalid input! Please enter a valid integer.");
             }
         }
 
@@ -37,8 +37,7 @@ namespace ShopApp.Helpers
         {
             while (true)
             {
-                Console.Write(message);
-
+                ConsoleHelper.WriteInput(message);
                 string? input = Console.ReadLine();
 
                 if (decimal.TryParse(input, out decimal result))
@@ -46,7 +45,7 @@ namespace ShopApp.Helpers
                     return result;
                 }
 
-                Console.WriteLine("Invalid input! Please enter a valid decimal number.");
+                ConsoleHelper.WriteError("Invalid input! Please enter a valid decimal number.");
             }
         }
 
@@ -55,12 +54,12 @@ namespace ShopApp.Helpers
         {
             while (true)
             {
-                Console.Write(message);
+                ConsoleHelper.WriteInput(message);
                 string input = Console.ReadLine() ?? "";
 
                 if (string.IsNullOrWhiteSpace(input))
                 {
-                    Console.WriteLine("Input cannot be empty! Please try again.");
+                    ConsoleHelper.WriteWarning("Input cannot be empty! Please try again.");
                     continue;
                 }
 
@@ -72,7 +71,7 @@ namespace ShopApp.Helpers
 
         public static string ReadOptionalString(string message)
         {
-            Console.Write(message);
+            ConsoleHelper.WriteInput(message);
             return Console.ReadLine()?.Trim() ?? string.Empty;
         }
     }
